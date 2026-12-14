@@ -91,6 +91,8 @@ pnpm install --frozen-lockfile
 6. `pnpm run docs`を実行します。
 7. `pnpm run check`を実行します。
 
+新しい拡張機能のREADMEをテンプレートから始めるには、編集の前に一度だけ`pnpm run template:readme`を実行します。`templates/README.md`と`templates/README.ja.md`を`README.md`と`README.ja.md`に上書きコピーします（今のファイルは上書きされます）。その後、`<Extension-Name>`や`<PAGES_URL>`などの`<...>`のプレースホルダーをすべて置き換えてからコミットします。
+
 開発中に継続ビルドする場合:
 
 ```bash

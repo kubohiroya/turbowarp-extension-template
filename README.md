@@ -96,6 +96,8 @@ pnpm install --frozen-lockfile
 6. Run `pnpm run docs`.
 7. Run `pnpm run check`.
 
+To start the READMEs of a new extension from the template, run `pnpm run template:readme` once, before you edit them. It copies `templates/README.md` and `templates/README.ja.md` over `README.md` and `README.ja.md` (this overwrites the current files), and you then replace every `<...>` placeholder, such as `<Extension-Name>` and `<PAGES_URL>`, before committing.
+
 For continuous rebuilding during development:
 
 ```bash
