@@ -89,11 +89,11 @@ https://cdn.jsdelivr.net/npm/@kubohiroya/<package>@<version>/dist/<file>.js
 
 ## 実行できるサンプル
 
-| サンプル | TurboWarp Editorで開く | ダウンロード | 期待結果 |
+| サンプル | TurboWarp Plus Editorで開く | ダウンロード | 期待結果 |
 |---|---|---|---|
-| <デモの内容> | [開く](https://turbowarp.org/editor?project_url=<URL_ENCODED_PAGES_URL>%2Fsamples%2F<sample-name>.sb3) | [<sample-name>.sb3](<PAGES_URL>/samples/<sample-name>.sb3) | <緑の旗の後に画面で確認する結果> |
+| <デモの内容> | [開く](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&project_url=<URL_ENCODED_PAGES_URL>%2Fsamples%2F<sample-name>.sb3) | [<sample-name>.sb3](<PAGES_URL>/samples/<sample-name>.sb3) | <緑の旗の後に画面で確認する結果> |
 
-拡張の読み込みを許可し、<必要な権限・ユーザー操作>を行ってから緑の旗を押します。
+<必要な権限・ユーザー操作>を行ってから緑の旗を押します。
 必要なカメラ・関連拡張・通信・機器がある場合はここへ記載し、不要な権限は要求しません。
 
 `samples/<sample-name>/project.json`と素材を保守し、`samples/manifest.json`を設定して、

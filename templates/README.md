@@ -89,11 +89,11 @@ Do not maintain `<version>` manually unless CI checks it against `package.json`.
 
 ## Runnable samples
 
-| Sample | Open in TurboWarp Editor | Download | Expected result |
+| Sample | Open in TurboWarp Plus Editor | Download | Expected result |
 |---|---|---|---|
-| <Sample description> | [Open](https://turbowarp.org/editor?project_url=<URL_ENCODED_PAGES_URL>%2Fsamples%2F<sample-name>.sb3) | [<sample-name>.sb3](<PAGES_URL>/samples/<sample-name>.sb3) | <Visible result after the green flag> |
+| <Sample description> | [Open](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=<URL_ENCODED_PAGES_URL>%2Fsamples%2F<sample-name>.sb3) | [<sample-name>.sb3](<PAGES_URL>/samples/<sample-name>.sb3) | <Visible result after the green flag> |
 
-Allow the extension to load, then <required permission/gesture> and click the green flag.
+<Required permission/gesture>, then click the green flag.
 State any camera, companion extension, network, or hardware requirements here.
 Remove permissions that the sample does not need.
 
