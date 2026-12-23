@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TurboWarp Extension Template — 拡張開発のひな形</title>
+  <link rel="stylesheet" href="../assets/package-overview.css">
+  <link rel="alternate" hreflang="en" href="../">
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.65 system-ui,sans-serif }
+    main { max-width: 48rem; margin: 1.5rem auto; padding: 0 1rem }
+    li { margin-block: .4rem }
+  </style>
+</head>
+<body>
+<main>
+  <section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+    <div class="overview-panel">
+      <p class="overview-name">Extension Template</p>
+      <h1 class="overview-purpose" id="overview-purpose">独自のブロックを作るひな形</h1>
+      <div class="overview-example" role="img" aria-label="ブロックの定義と処理をビルドすると、TurboWarpで読み込める拡張JSファイルができる。">
+        <span class="overview-value">定義<br>＋処理</span>
+        <span aria-hidden="true">→</span>
+        <span class="overview-value overview-result">拡張.js</span>
+      </div>
+    </div>
+  </section>
+  <p>このひな形を複製し、ブロックの名前や引数を <code>src/block-definitions.json</code> に、ブロックを実行したときの処理を <code>src/extension.ts</code> に書きます。ビルドすると、TurboWarpで読み込める拡張JSファイルができます。<a href="https://github.com/kubohiroya/turbowarp-extension-template/blob/main/README.ja.md">拡張の作り方を読む</a>。</p>
+  <ul>
+    <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3">付属の見本「hello」ブロックを試す</a></li>
+    <li><a href="../#extension-block-reference">見本のブロック仕様（英語）</a></li>
+  </ul>
+  <noscript><p><a href="../" lang="en" hreflang="en">English guide</a></p></noscript>
+</main>
+<script type="module"
+        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
+</body>
+</html>

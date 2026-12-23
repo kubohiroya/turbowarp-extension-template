@@ -147,12 +147,12 @@ English | [日本語](README.ja.md)
 
 ```html
 <script type="module"
-        src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
 ```
 
 It inserts itself in a shadow root, so the page's own stylesheet and the header
-cannot reach each other, and a change to the header arrives without editing this
-repository again. The page also declares `color-scheme: light dark` and follows
+cannot reach each other. Both language pages load the same version recorded in
+`repo-policy.json`. The page also declares `color-scheme: light dark` and follows
 the reader's preference: the dashboard screenshots every site in both schemes,
 and a light-only page reads as a hole in a dark table.
 

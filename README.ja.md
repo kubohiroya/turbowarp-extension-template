@@ -142,11 +142,11 @@ English | [日本語](README.ja.md)
 
 ```html
 <script type="module"
-        src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
 ```
 
 ヘッダーはshadow root内へ自分を挿入するため、ページ側のスタイルシートと互いに
-干渉しません。ヘッダーの変更は、このリポジトリを再び編集しなくても反映されます。
+干渉しません。日英ともに `repo-policy.json` で指定した同じ版を読み込みます。
 ページは`color-scheme: light dark`を宣言し、読者の設定に追従させます。
 ダッシュボードは各サイトをライトとダークの両方で撮影するため、ライト専用の
 ページは暗い表の中で穴のように見えます。

@@ -12,7 +12,7 @@
     "ja": "README.ja.md"
   },
   "blockIcon": "assets/block-icon.svg",
-  "sharedSiteHeader": "https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js",
+  "sharedSiteHeader": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js",
   "node": {
     "minimum": "24"
   },
