@@ -10,6 +10,9 @@ name: Release
 #   Environment           (empty)
 on:
   push:
+    # Paths only filter branches. Tag pushes retain the standard release flow.
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
     tags:
       - "v*"
 
@@ -23,6 +26,9 @@ concurrency:
 
 jobs:
   release:
+    if: github.ref_type == 'tag' || startsWith(github.event.head_commit.message, 'chore(release) publish v0.13.5 (release)')
+    env:
+      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.13.5' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -40,8 +46,8 @@ jobs:
       - name: Check the tag names the package version
         run: |
           version="$(node -p "require('./package.json').version")"
-          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not name package.json version $version."
+          if [ "${RELEASE_TAG#v}" != "$version" ]; then
+            echo "::error::Tag $RELEASE_TAG does not name package.json version $version."
             exit 1
           fi
       - name: Pack the npm archive
@@ -62,7 +68,15 @@ jobs:
           NPM_ARCHIVE: ${{ steps.pack.outputs.file }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$RELEASE_TAG"
+          if [ "$GITHUB_REF_TYPE" = branch ]; then
+            # Only tag the checked main commit. Never move an existing tag, even on retry.
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+            if ! git ls-remote --exit-code origin "refs/tags/$tag" > /dev/null; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+            fi
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          fi
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
           if ! gh release view "$tag" > /dev/null 2>&1; then
