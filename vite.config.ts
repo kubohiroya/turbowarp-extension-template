@@ -41,6 +41,13 @@ async function writeDescriptor(directory: string, file: string, descriptor: unkn
 }
 
 export default defineConfig(({mode}) => ({
+  // An inline Worker has no standalone JS file. Keep the parent map, but do not emit orphan Worker maps.
+  worker: {
+    plugins: () => [{
+      name: 'inline-worker-no-map',
+      outputOptions: options => ({...options, sourcemap: false})
+    }]
+  },
   build: {
     sourcemap: mode === 'development' ? 'hidden' : false,
     rollupOptions: {
