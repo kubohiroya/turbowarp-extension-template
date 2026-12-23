@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Example Extension documentation</title>
+  <title>TurboWarp Extension Template — developer guide</title>
   <style>
     :root{color-scheme:light dark;--fg:#222;--bg:#fff;--code-bg:#f3f3f3;--pre-bg:#f6f8fa}
     @media (prefers-color-scheme:dark){:root{--fg:#e7eaf2;--bg:#12141a;--code-bg:#242833;--pre-bg:#1b1e26}}
@@ -26,18 +26,18 @@
 <body>
   <section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
     <div class="overview-panel">
-      <p class="overview-name">Example Extension</p>
-      <h1 class="overview-purpose" id="overview-purpose">Greet someone by name.</h1>
-      <div class="overview-example" role="img" aria-label="The name Moko returns the greeting Hello, Moko!">
-        <span class="overview-value">Moko</span>
+      <p class="overview-name">Extension Template</p>
+      <h1 class="overview-purpose" id="overview-purpose">Build your own extension blocks.</h1>
+      <div class="overview-example" role="img" aria-label="Block definitions in JSON and their TypeScript implementation build into a JavaScript extension that TurboWarp can load.">
+        <span class="overview-value">JSON<br>+ TS</span>
         <span aria-hidden="true">→</span>
-        <span class="overview-value overview-result">Hello,<br>Moko!</span>
+        <span class="overview-value overview-result">.js</span>
       </div>
     </div>
   </section>
   <noscript><p><a href="ja/" hreflang="ja" lang="ja">日本語</a></p></noscript>
   <p lang="en" class="complete-block-reference-link"><a href="#extension-block-reference">Complete block reference (1 block)</a></p>
-  <p>This is the English user documentation published with the TurboWarp Extension Template.</p>
+  <p>Create a repository from this template, define your blocks in <code>src/block-definitions.json</code>, and implement their behavior in <code>src/extension.ts</code>. The build produces a single JavaScript extension you can load in TurboWarp. The bundled Example Extension demonstrates this with one <code>hello</code> block. <a href="https://github.com/kubohiroya/turbowarp-extension-template#readme">Start building an extension</a>.</p>
 
   <section id="samples">
     <h2>Runnable sample / 実行できるサンプル</h2>
