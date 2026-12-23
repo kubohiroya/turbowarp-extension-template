@@ -30,12 +30,12 @@ pnpm add --save-exact @kubohiroya/turbowarp-extension-template@0.13.5
 
 ## 実行できるサンプル
 
-[**TurboWarp EditorでHello Worldを開く**](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-extension-template/samples/hello-world.sb3)
+[**TurboWarp Plus EditorでHello Worldを開く**](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-extension-template/samples/hello-world.sb3)
 
-機能拡張の読み込みを許可して緑の旗を押すと、`hello [world]`の結果を
+緑の旗を押すと、`hello [world]`の結果を
 `Greeting`変数に`Hello, world!`と表示します。
 ブロックの名前を変更して再実行できます。
-このサンプルはsandbox互換で、拡張JSをGitHub Pagesから取得します。
+このサンプルは配布JSをそのまま同梱しているため、TurboWarp Plus Editorでは確認画面なしに開きます。
 
 このテンプレートから作る拡張には、実際の提供ブロックを使った最小デモを
 `samples/<内容を表す名前>.sb3`として添付します。日英READMEとPagesガイドに

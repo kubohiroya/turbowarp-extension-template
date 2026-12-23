@@ -30,12 +30,12 @@ pnpm add --save-exact @kubohiroya/turbowarp-extension-template@0.13.5
 
 ## Runnable sample
 
-[**Open Hello World in TurboWarp Editor**](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-extension-template/samples/hello-world.sb3)
+[**Open Hello World in TurboWarp Plus Editor**](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3) · [Download the SB3](https://kubohiroya.github.io/turbowarp-extension-template/samples/hello-world.sb3)
 
-Allow the custom extension to load and click the green flag. The `Greeting`
+Click the green flag. The `Greeting`
 monitor displays the result of `hello [world]`: **Hello, world!**.
 Change the name in the block and run again.
-This sandbox-compatible sample fetches the extension JavaScript from GitHub Pages.
+The sample embeds the distributed extension JavaScript as is, so TurboWarp Plus Editor opens it without a question.
 
 Every extension created from this template should include a minimal runnable demo
 of its own blocks as `samples/<meaningful-name>.sb3`, with Editor and download links
