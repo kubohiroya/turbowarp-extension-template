@@ -20,9 +20,23 @@
 #extension-block-reference code{white-space:pre-wrap}
 #extension-block-reference a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
+<link rel="stylesheet" href="assets/package-overview.css">
+<link rel="alternate" hreflang="ja" href="ja/">
 </head>
-<body><p lang="en" class="complete-block-reference-link"><a href="#extension-block-reference">Complete block reference (1 block)</a></p>
-  <h1>Example Extension</h1>
+<body>
+  <section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+    <div class="overview-panel">
+      <p class="overview-name">Example Extension</p>
+      <h1 class="overview-purpose" id="overview-purpose">Greet someone by name.</h1>
+      <div class="overview-example" role="img" aria-label="The name Moko returns the greeting Hello, Moko!">
+        <span class="overview-value">Moko</span>
+        <span aria-hidden="true">→</span>
+        <span class="overview-value overview-result">Hello,<br>Moko!</span>
+      </div>
+    </div>
+  </section>
+  <p><a href="ja/" hreflang="ja" lang="ja">日本語</a></p>
+  <p lang="en" class="complete-block-reference-link"><a href="#extension-block-reference">Complete block reference (1 block)</a></p>
   <p>This is the English user documentation published with the TurboWarp Extension Template.</p>
 
   <section id="samples">
@@ -37,7 +51,7 @@
   <p>Returns a localized greeting for the supplied name.</p>
 
   <h2>Template requirement</h2>
-  <p>Repositories created from this template should replace this page with English documentation for their extension and keep the GitHub Pages URL in <code>src/extension-config.json</code> under <code>docsURI</code>.</p>
+  <p>Repositories created from this template should describe their own extension in the opening overview and illustrated example, update the Japanese overview in <code>ja/</code>, provide English documentation and keep the GitHub Pages URL in <code>src/extension-config.json</code> under <code>docsURI</code>.</p>
   <p>They should also replace the example <code>blockIconURI</code> with a meaningful, self-contained SVG icon encoded as <code>data:image/svg+xml;base64,...</code>.</p>
 
   <h2>Development</h2>

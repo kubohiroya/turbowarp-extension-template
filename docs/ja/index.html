@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Example Extension の使い方</title>
+  <link rel="stylesheet" href="../assets/package-overview.css">
+  <link rel="alternate" hreflang="en" href="../">
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.65 system-ui,sans-serif }
+    main { max-width: 48rem; margin: 1.5rem auto; padding: 0 1rem }
+    li { margin-block: .4rem }
+  </style>
+</head>
+<body>
+<main>
+  <section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+    <div class="overview-panel">
+      <p class="overview-name">Example Extension</p>
+      <h1 class="overview-purpose" id="overview-purpose">名前から挨拶を作る</h1>
+      <div class="overview-example" role="img" aria-label="英語の実行例。名前 Moko を渡すと Hello, Moko! が返る。">
+        <span class="overview-value">Moko</span>
+        <span aria-hidden="true">→</span>
+        <span class="overview-value overview-result">Hello,<br>Moko!</span>
+      </div>
+    </div>
+  </section>
+  <p>名前を渡すと、その名前を含む挨拶が返ります。サンプルで緑の旗を押し、名前を書き換えて試せます。</p>
+  <ul>
+    <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-extension-template%2Fsamples%2Fhello-world.sb3">サンプルを Plus Editor で試す</a></li>
+    <li><a href="../#extension-block-reference">全ブロックの説明（英語）</a></li>
+    <li><a href="../" lang="en" hreflang="en">English guide</a></li>
+  </ul>
+</main>
+<script type="module"
+        src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+</body>
+</html>
