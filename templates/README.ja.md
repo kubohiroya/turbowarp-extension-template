@@ -29,7 +29,7 @@
 - `assets/block-icon.svg` は同じ図柄をファイルとしてコミットしたものです。GitHubは`<img src>`の`data:`URIを描画せず、ファミリーのダッシュボードはコミットされたファイルを読みます。READMEのタイトル直下のアイコンとパッケージ一覧のアイコンは、どちらもこのファイルから来ます。`pnpm run repo:check`がこのファイルと`blockIconURI`を比較します。
 - ファイルは純粋な図形だけにし、`package.json`の`files`に`assets/`を含めます。ダッシュボードは読者の配色に追従させるためSVGをインライン展開し、`<script>`・`<foreignObject>`・イベントハンドラ属性・`javascript:`URLを拒否します。
 - ブロックアイコンは機能拡張の内容を直感的に表す、単純で識別しやすい図柄にします。公開版では汎用の仮アイコンをそのまま使用しません。
-- `docs/index.html`はファミリー共通ヘッダー`<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>`を読み込みます。ヘッダーはshadow root内へ自分を挿入します。ページは`color-scheme: light dark`で読者の配色に追従させます。
+- `docs/index.html`はファミリー共通ヘッダー`<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>`を読み込みます。ヘッダーはshadow root内へ自分を挿入します。ページは`color-scheme: light dark`で読者の配色に追従させます。
 
 ## 動作条件と安全上の注意
 

@@ -147,7 +147,7 @@ English | [日本語](README.ja.md)
 
 ```html
 <script type="module"
-        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
+        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>
 ```
 
 It inserts itself in a shadow root, so the page's own stylesheet and the header
