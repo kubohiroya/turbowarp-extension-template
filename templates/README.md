@@ -29,7 +29,7 @@ This extension publishes its English user documentation with GitHub Pages.
 - `assets/block-icon.svg` is the same drawing committed as a file. GitHub does not render a `data:` URI in `<img src>`, and the family dashboard reads the committed file, so the icon under the title and the icon in the package list both come from it. `pnpm run repo:check` compares the file with `blockIconURI`.
 - Keep the file a plain drawing and keep `assets/` in `package.json` `files`. The dashboard inlines the SVG so that it takes the reader's colour scheme, and refuses `<script>`, `<foreignObject>`, event-handler attributes and `javascript:` URLs.
 - The block icon should be a simple, recognizable symbol that represents this extension and improves block readability. Do not use a generic placeholder icon in a released extension.
-- `docs/index.html` carries the shared family header: `<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>`. It inserts itself in a shadow root, and the page follows the reader's colour scheme with `color-scheme: light dark`.
+- `docs/index.html` carries the shared family header: `<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>`. It inserts itself in a shadow root, and the page follows the reader's colour scheme with `color-scheme: light dark`.
 
 ## Requirements and safety
 
