@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "productName": "TurboWarp-Extension-Template",
   "packageType": "extension-template",
+  "author": {
+    "name": "Hiroya Kubo",
+    "email": "hiroya@cuc.ac.jp",
+    "url": "https://github.com/kubohiroya"
+  },
+  "repository": "kubohiroya/turbowarp-extension-template",
   "licensePolicy": "mpl-2.0",
   "readmeLanguages": [
     "en",
@@ -30,6 +36,8 @@
   },
   "migrationChecklist": [
     "Replace placeholder package metadata with repository-specific values.",
+    "Set productName, author and repository (owner/name on GitHub) here to your own values and give package.json the same ones.",
+    "Rewrite tests/extension.test.ts and samples/ for your own blocks; the other tests and scripts read the extension's settings and definitions.",
     "Keep LICENSE as the full Mozilla Public License 2.0 text unless policy records an exception.",
     "Keep README.md as the canonical English entrypoint and README.ja.md for Japanese content.",
     "Open both READMEs with the product H1, the committed block icon, the language switcher, and one paragraph of prose; the family package list reads that paragraph as the summary in that language.",

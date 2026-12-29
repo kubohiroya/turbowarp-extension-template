@@ -93,12 +93,14 @@ pnpm install --frozen-lockfile
 ## Quick start
 
 1. Create a repository from this template.
-2. Update `package.json` metadata and `repo-policy.json`.
+2. Set `productName`, `author` and `repository` (the GitHub `owner/name`) in `repo-policy.json` to your own values, and give `package.json` the same name, author and URLs. Match the H1, version-pinned example and bundle name in both READMEs.
 3. Edit `src/extension-config.json`.
 4. Define blocks in `src/block-definitions.json`.
 5. Implement runtime behavior in `src/extension.ts`.
-6. Run `pnpm run docs`.
-7. Run `pnpm run check`.
+6. Rewrite `tests/extension.test.ts` for your blocks. The other tests read the settings and block definitions, so they need no change.
+7. Match the extension ID and bundle in `samples/manifest.json`, and the blocks in `samples/<name>/project.json`, to your extension.
+8. Run `pnpm run docs`, `pnpm run build` and `pnpm run samples:build`, then commit the results, including `dist/`, `lib-module/` and the sample. `check` also compares the generated files with what is committed.
+9. Run `pnpm run check`.
 
 To start the READMEs of a new extension from the template, run `pnpm run template:readme` once, before you edit them. It copies `templates/README.md` and `templates/README.ja.md` over `README.md` and `README.ja.md` (this overwrites the current files), and you then replace every `<...>` placeholder, such as `<Extension-Name>` and `<PAGES_URL>`, before committing.
 

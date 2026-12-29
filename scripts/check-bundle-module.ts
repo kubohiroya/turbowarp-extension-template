@@ -10,6 +10,11 @@ const run = promisify(execFile);
 const root = fileURLToPath(new URL('..', import.meta.url));
 const metadata = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const settings = JSON.parse(await readFile(new URL('../src/extension-config.json', import.meta.url), 'utf8'));
+const definitions = JSON.parse(await readFile(new URL('../src/block-definitions.json', import.meta.url), 'utf8'));
+// Event hats, labels and buttons have no method of their own.
+const methods = (definitions.blocks as {opcode?: string; blockType: string; func?: string}[])
+  .filter(block => block.opcode && !['EVENT', 'LABEL', 'BUTTON', 'XML'].includes(block.blockType))
+  .map(block => block.func ?? block.opcode);
 const standalone = `${metadata.name}/dist/${settings.slug}.js`;
 const temporary = await mkdtemp(path.join(tmpdir(), 'turbowarp-bundle-module-'));
 
@@ -32,9 +37,12 @@ for (const name of ['Scratch', 'window', 'document']) {
 const {createExtension, bundleModuleMetadata} = await import('${metadata.name}/bundle-module');
 const registrations = [];
 const scratch = {
-  extensions: {unsandboxed: false, register: instance => registrations.push(instance)},
-  BlockType: {REPORTER: 'reporter'}, ArgumentType: {STRING: 'string'},
-  Cast: {toString: String},
+  extensions: {unsandboxed: ${JSON.stringify(settings.unsandboxed)}, register: instance => registrations.push(instance)},
+  BlockType: {COMMAND: 'command', REPORTER: 'reporter', BOOLEAN: 'Boolean', HAT: 'hat', EVENT: 'event',
+    CONDITIONAL: 'conditional', LOOP: 'loop', BUTTON: 'button', LABEL: 'label', XML: 'xml'},
+  ArgumentType: {STRING: 'string', NUMBER: 'number', BOOLEAN: 'Boolean', ANGLE: 'angle', COLOR: 'color',
+    MATRIX: 'matrix', NOTE: 'note', IMAGE: 'image', COSTUME: 'costume', SOUND: 'sound'},
+  Cast: {toString: String, toNumber: Number, toBoolean: Boolean},
   translate: (message, placeholders = {}) => Object.entries(placeholders).reduce(
     (text, [key, value]) => text.replace('{' + key + '}', String(value)),
     typeof message === 'string' ? message : message.default)
@@ -42,14 +50,18 @@ const scratch = {
 const instance = createExtension(scratch);
 assert.equal(registrations.length, 0);
 assert.equal(instance.getInfo().id, bundleModuleMetadata.id);
-assert.equal(instance.hello({NAME: 'TurboWarp'}), 'Hello, TurboWarp!');
-assert.equal(bundleModuleMetadata.unsandboxed, 'not-needed');
+assert.equal(bundleModuleMetadata.id, ${JSON.stringify(settings.id)});
+assert.equal(bundleModuleMetadata.unsandboxed, ${JSON.stringify(settings.unsandboxed ? 'required' : 'not-needed')});
 const require = createRequire(import.meta.url);
 const classic = readFileSync(require.resolve(${JSON.stringify(standalone)}), 'utf8');
 runInNewContext(classic, {Scratch: scratch});
 assert.equal(registrations.length, 1);
 assert.equal(JSON.stringify(registrations[0].getInfo()), JSON.stringify(instance.getInfo()));
-assert.equal(registrations[0].hello({NAME: 'TurboWarp'}), instance.hello({NAME: 'TurboWarp'}));
+for (const method of ${JSON.stringify(methods)}) {
+  for (const [kind, target] of [['module', instance], ['standalone', registrations[0]]]) {
+    assert.equal(typeof target[method], 'function', 'No method for the block ' + method + ' in the ' + kind + ' build');
+  }
+}
 assert.equal(JSON.parse(readFileSync(require.resolve('${metadata.name}/package.json'))).name, '${metadata.name}');
 `);
   await run(process.execPath, ['consumer.mjs'], {cwd: temporary});
@@ -60,8 +72,7 @@ import {createExtension, bundleModuleMetadata, type ScratchApi,
 declare const host: ScratchApi;
 const instance: TurboWarpExtension = createExtension(host);
 const metadata: ExtensionModuleMetadata = bundleModuleMetadata;
-const greeting: string = createExtension(host).hello({NAME: 'Ada'});
-void [instance, metadata, greeting];
+void [instance, metadata];
 // @ts-expect-error The module entry does not introduce a global Scratch declaration.
 void Scratch;
 `);

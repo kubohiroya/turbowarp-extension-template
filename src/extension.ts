@@ -2,12 +2,12 @@ import {extensionConfig} from './config.js';
 import definitions from './block-definitions.json' with {type: 'json'};
 import type {ScratchApi, TurboWarpExtension} from './runtime-api.js';
 
-type BlockTypeName = 'REPORTER';
-type ArgumentTypeName = 'STRING';
+type BlockTypeName = keyof ScratchApi['BlockType'];
+type ArgumentTypeName = keyof ScratchApi['ArgumentType'];
 
 interface DefinitionArgument {
   type: ArgumentTypeName;
-  defaultValue: string;
+  defaultValue: string | number | boolean;
 }
 
 interface BlockDefinition {
