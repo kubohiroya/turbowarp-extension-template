@@ -88,12 +88,14 @@ pnpm install --frozen-lockfile
 ## クイックスタート
 
 1. このテンプレートからリポジトリを作成します。
-2. `package.json` metadataと`repo-policy.json`を更新します。
+2. `repo-policy.json` の `productName`・`author`・`repository`（GitHub の `所有者/リポジトリ名`）を自分の値にし、`package.json` の名前・作者・URL を同じ値にします。両READMEの見出しと、固定版の例・配布ファイル名も合わせます。
 3. `src/extension-config.json`を編集します。
 4. `src/block-definitions.json`にブロックを定義します。
 5. `src/extension.ts`に実行時の動作を実装します。
-6. `pnpm run docs`を実行します。
-7. `pnpm run check`を実行します。
+6. `tests/extension.test.ts` を自分のブロックのテストに書き換えます。ほかのテストは設定とブロック定義を読むので、そのまま使えます。
+7. `samples/manifest.json` の拡張 ID・配布ファイル名と、`samples/<name>/project.json` のブロックを自分の拡張に合わせます。
+8. `pnpm run docs`、`pnpm run build`、`pnpm run samples:build` を実行し、`dist/`・`lib-module/`・サンプルを含めてコミットします。`check` は、生成物がコミット済みの内容と一致するかも調べます。
+9. `pnpm run check`を実行します。
 
 新しい拡張機能のREADMEをテンプレートから始めるには、編集の前に一度だけ`pnpm run template:readme`を実行します。`templates/README.md`と`templates/README.ja.md`を`README.md`と`README.ja.md`に上書きコピーします（今のファイルは上書きされます）。その後、`<Extension-Name>`や`<PAGES_URL>`などの`<...>`のプレースホルダーをすべて置き換えてからコミットします。
 

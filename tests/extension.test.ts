@@ -1,5 +1,8 @@
+// The example extension's own behavior. Rewrite this file for your blocks; the other tests need no change.
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {extensionConfig} from '../src/config.js';
 import {ExampleExtension} from '../src/extension.js';
+import type {ScratchApi} from '../src/runtime-api.js';
 
 beforeEach(() => {
   vi.stubGlobal('Scratch', {
@@ -31,6 +34,16 @@ describe('ExampleExtension', () => {
     expect(extension.hello({NAME: 'TurboWarp'})).toBe('Hello, TurboWarp!');
   });
 
+  it('keeps the host it was given when a block runs later', () => {
+    const host = (prefix: string): ScratchApi => ({
+      ...Scratch,
+      Cast: {...Scratch.Cast, toString: value => `${prefix}${String(value)}`}
+    });
+    const [first, second] = [new ExampleExtension(host('first:')), new ExampleExtension(host('second:'))];
+    expect(second.hello({NAME: 'Ada'})).toBe('Hello, second:Ada!');
+    expect(first.hello({NAME: 'Ada'})).toBe('Hello, first:Ada!');
+  });
+
   it('uses localizable extension and block text', () => {
     const info = new ExampleExtension(Scratch).getInfo() as {name: string; blocks: Array<{text: string}>};
     expect(info.name).toBe('TurboWarp-Example-Extension');
@@ -39,7 +52,7 @@ describe('ExampleExtension', () => {
 
   it('publishes documentation and a self-contained SVG block icon', () => {
     const info = new ExampleExtension(Scratch).getInfo() as {docsURI: string; blockIconURI: string};
-    expect(info.docsURI).toBe('https://kubohiroya.github.io/turbowarp-extension-template/');
+    expect(info.docsURI).toBe(extensionConfig.docsURI);
     expect(info.blockIconURI).toMatch(/^data:image\/svg\+xml;base64,/);
   });
 });

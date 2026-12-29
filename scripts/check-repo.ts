@@ -1,6 +1,6 @@
 import {access, readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {isDeepStrictEqual, promisify} from 'node:util';
 import {
   BUILD_PROFILE_FILENAME, parseExtensionBuildProfile, parseExtensionBuildSettings
 } from '@kubohiroya/turbowarp-extension-manifest/build-profile';
@@ -9,7 +9,7 @@ interface PackageMetadata {
   name: string;
   version: string;
   description?: string;
-  author?: {name: string; email: string; url: string};
+  author?: {name: string; email?: string; url?: string};
   license?: string;
   homepage?: string;
   packageManager?: string;
@@ -27,6 +27,8 @@ interface RepoPolicy {
   schemaVersion: number;
   productName: string;
   packageType: string;
+  author: {name: string; email?: string; url?: string};
+  repository: string;
   licensePolicy: string;
   readmeLanguages: string[];
   canonicalReadme: string;
@@ -49,6 +51,10 @@ interface RepoPolicy {
   migrationChecklist: string[];
 }
 
+interface SamplesManifest {
+  extension: {id: string; bundle: string; unsandboxed: boolean};
+}
+
 interface PackResult {
   version: string;
   files: {path: string}[];
@@ -66,6 +72,7 @@ const buildProfile = parseExtensionBuildProfile(JSON.parse(await readFile(BUILD_
 const config = parseExtensionBuildSettings(JSON.parse(await readFile(buildProfile.settings, 'utf8')));
 await Promise.all([buildProfile.entry, buildProfile.blocks, buildProfile.lockfile].map(file => access(file)));
 const blockIcon = await readFile(policy.blockIcon, 'utf8');
+const samples = JSON.parse(await readFile('samples/manifest.json', 'utf8')) as SamplesManifest;
 const publishedDocs = await readFile('docs/index.html', 'utf8');
 
 checkPolicy();
@@ -84,8 +91,14 @@ process.stdout.write('Repository policy is aligned.\n');
 
 function checkPolicy() {
   if (policy.schemaVersion !== 1) errors.push('repo-policy.json schemaVersion must be 1');
-  if (policy.productName !== 'TurboWarp-Extension-Template') {
-    errors.push('repo-policy.json productName must match README.md H1');
+  if (typeof policy.productName !== 'string' || !policy.productName.trim()) {
+    errors.push('repo-policy.json productName must name this product');
+  }
+  if (typeof policy.author?.name !== 'string' || !policy.author.name.trim()) {
+    errors.push('repo-policy.json author.name must name the author of this repository');
+  }
+  if (!/^[\w.-]+\/[\w.-]+$/u.test(policy.repository ?? '')) {
+    errors.push('repo-policy.json repository must be the GitHub owner/name of this repository');
   }
   if (policy.licensePolicy !== 'mpl-2.0') {
     errors.push('repo-policy.json licensePolicy must be mpl-2.0');
@@ -99,15 +112,8 @@ function checkPolicy() {
 }
 
 function checkPackageMetadata() {
-  if (
-    typeof packageMetadata.author !== 'object' ||
-    packageMetadata.author === null ||
-    Array.isArray(packageMetadata.author) ||
-    packageMetadata.author.name !== 'Hiroya Kubo' ||
-    packageMetadata.author.email !== 'hiroya@cuc.ac.jp' ||
-    packageMetadata.author.url !== 'https://github.com/kubohiroya'
-  ) {
-    errors.push('package.json author must use the approved name, email, and URL');
+  if (!isDeepStrictEqual(packageMetadata.author, policy.author)) {
+    errors.push('package.json author must match repo-policy.json author');
   }
   const requiredStrings = ['description', 'license', 'homepage', 'packageManager'] as const;
   for (const key of requiredStrings) {
@@ -123,11 +129,11 @@ function checkPackageMetadata() {
   if (packageMetadata.engines?.node !== '>=24') {
     errors.push('package.json engines.node must be >=24');
   }
-  if (packageMetadata.repository?.url !== 'git+https://github.com/kubohiroya/turbowarp-extension-template.git') {
-    errors.push('package.json repository.url must point to the current repository');
+  if (packageMetadata.repository?.url !== `git+https://github.com/${policy.repository}.git`) {
+    errors.push('package.json repository.url must be git+https://github.com/<repo-policy.json repository>.git');
   }
-  if (packageMetadata.bugs?.url !== 'https://github.com/kubohiroya/turbowarp-extension-template/issues') {
-    errors.push('package.json bugs.url must point to the current issue tracker');
+  if (packageMetadata.bugs?.url !== `https://github.com/${policy.repository}/issues`) {
+    errors.push('package.json bugs.url must be https://github.com/<repo-policy.json repository>/issues');
   }
   for (const file of policy.requiredFiles) {
     if (!packageMetadata.files?.includes(file)) {
@@ -165,7 +171,7 @@ function checkReadmes() {
     errors.push('README.md must include a version-pinned package example');
   }
   if (!readme.includes('MPL-2.0')) errors.push('README.md License section must include MPL-2.0');
-  if (!readmeJa.startsWith('# TurboWarp-Extension-Template\n')) {
+  if (!readmeJa.startsWith(`# ${policy.productName}\n`)) {
     errors.push('README.ja.md must mirror the product H1');
   }
 }
@@ -298,6 +304,10 @@ function checkLicense() {
 
 function checkGeneratedArtifacts() {
   const expectedBundle = `dist/${config.slug}.js`;
+  const {id, bundle, unsandboxed} = samples.extension;
+  if (id !== config.id || bundle !== expectedBundle || unsandboxed !== config.unsandboxed) {
+    errors.push(`samples/manifest.json extension must be ${config.id}, ${expectedBundle} and unsandboxed: ${config.unsandboxed}, as in src/extension-config.json`);
+  }
   if (!packageMetadata.files?.includes('dist/')) errors.push('package.json files must include dist/');
   if (!readme.includes(expectedBundle)) errors.push(`README.md must document ${expectedBundle}`);
 }
