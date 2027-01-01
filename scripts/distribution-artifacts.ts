@@ -29,6 +29,7 @@ export async function readDistribution(root: string) {
 export function assertSameDistribution(expected: Map<string, Buffer>, actual: Map<string, Buffer>) {
   deepStrictEqual([...actual.keys()].sort(), [...expected.keys()].sort());
   for (const [file, bytes] of expected) {
-    deepStrictEqual(actual.get(file), bytes, `Distribution bytes differ: ${file}`);
+    // Not deepStrictEqual: on a mismatch it describes every byte, which takes minutes for a real bundle.
+    ok(actual.get(file)?.equals(bytes), `Distribution bytes differ: ${file}`);
   }
 }

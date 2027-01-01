@@ -1,4 +1,4 @@
-import {deepStrictEqual, ok} from 'node:assert/strict';
+import {ok} from 'node:assert/strict';
 import {execFile} from 'node:child_process';
 import {mkdtemp, mkdir, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -30,8 +30,9 @@ export async function checkDistributionArchives(root: string) {
     await prepareReleaseArchive(root, archive);
     await run('unzip', ['-q', archive, '-d', releaseRoot]);
     assertSameDistribution(expected.files, (await readDistribution(releaseRoot)).files);
-    deepStrictEqual(await readFile(path.join(releaseRoot, expected.descriptor.bundle.file)),
-      expected.files.get(`dist/${expected.descriptor.bundle.file}`), 'Legacy ZIP entry must match the bundle');
+    const legacyEntry = await readFile(path.join(releaseRoot, expected.descriptor.bundle.file));
+    ok(legacyEntry.equals(expected.files.get(`dist/${expected.descriptor.bundle.file}`)!),
+      'Legacy ZIP entry must match the bundle');
   } finally {
     await rm(temporary, {recursive: true, force: true});
   }
