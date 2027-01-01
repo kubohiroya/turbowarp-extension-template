@@ -191,6 +191,9 @@ importers:
       '@kubohiroya/turbowarp-extension-manifest':
         specifier: ^0.10.2
         version: 0.10.2
+      '@kubohiroya/turbowarp-extension-tools':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@kubohiroya/vite-plugin-turbowarp-extension':
         specifier: ^1.0.2
         version: 1.0.2(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
@@ -448,6 +451,11 @@ packages:
   '@kubohiroya/turbowarp-extension-manifest@0.10.2':
     resolution: {integrity: sha512-EnCeCZOUzMxSZQcWH1JTgDcvehRy5VtQ/GZYQfTZuSbMorwStfcb+26dMPUQSzSnWsSIAsOECUMZARAxFrQ+hg==}
     engines: {node: ^22.18.0 || >=24}
+
+  '@kubohiroya/turbowarp-extension-tools@0.1.0':
+    resolution: {integrity: sha512-laIpT+6iLOj1+1pEDso4BLafS3f2NwYPRS4Rl0HRoIh8TM7xJoKdgv/zgEECYCjhHaNOTXpILli+BlnBCfRUzw==}
+    engines: {node: '>=24'}
+    hasBin: true
 
   '@kubohiroya/vite-plugin-turbowarp-extension@1.0.2':
     resolution: {integrity: sha512-c3AeEipcNXqu8lkESJnjHGBkvGmrpeUcDMb0Itwx4A0zA7ixibTwaVb8n6Mk+Kqdl+vbHwV6i/U34L2F0HTMhA==}
@@ -1379,6 +1387,8 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.5.5
 
   '@kubohiroya/turbowarp-extension-manifest@0.10.2': {}
+
+  '@kubohiroya/turbowarp-extension-tools@0.1.0': {}
 
   '@kubohiroya/vite-plugin-turbowarp-extension@1.0.2(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:

@@ -15,6 +15,7 @@ const read = file => readFileSync(join(dir, file));
 const write = (file, data) => writeFileSync(join(dir, file), data);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const bundle = 'dist/example-extension.js';
+const tools = join(root, 'node_modules/@kubohiroya/turbowarp-extension-tools/bin/turbowarp-extension-tools.js');
 const mode = 'development';
 
 async function build(dev = false) {
@@ -89,8 +90,8 @@ try {
   await build(true);
   assert.deepEqual(await build(), expected);
   await checkDistributionArchives(dir);
-  run('scripts/build-samples.mjs');
-  run('scripts/prepare-pages.mjs');
+  run(tools, 'samples', 'build');
+  run(tools, 'pages');
   assert.deepEqual(read('_site/' + bundle), expected);
   await browserCheck(expected, shader, true);
 } finally {

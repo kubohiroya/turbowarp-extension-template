@@ -10,12 +10,13 @@
 - `<name>/backdrop.svg`: 自作の説明用背景。外部の素材は不要です。
 - `<name>.sb3`: 上記から生成してコミットする配布ファイル。
 
-リポジトリ指定のNode.js（`.nvmrc`）で、追加パッケージなしに実行できます。
+リポジトリ指定のNode.js（`.nvmrc`）で`pnpm install`を済ませてから実行します。
+処理は共通ツール[turbowarp-extension-tools](https://github.com/kubohiroya/turbowarp-extension-tools)が行います。
 
 ```bash
-node scripts/build-samples.mjs          # pnpm run samples:build
-node scripts/build-samples.mjs --check  # pnpm run samples:check
-node scripts/prepare-pages.mjs         # pnpm run pages:build
+pnpm run samples:build
+pnpm run samples:check
+pnpm run pages:build
 ```
 
 `project.json`の`costumes[].md5ext`は、ソースディレクトリ内の素材ファイル名です。

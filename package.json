@@ -41,9 +41,6 @@
     "tsconfig.module.json",
     "pnpm-workspace.yaml",
     "samples/",
-    "scripts/build-samples.mjs",
-    "scripts/prepare-pages.mjs",
-    "scripts/verify-samples.mjs",
     "scripts/check-distribution.ts",
     "scripts/distribution-artifacts.ts",
     "scripts/prepare-release.ts"
@@ -70,8 +67,8 @@
     "build:module": "tsc -p tsconfig.module.json",
     "lint": "eslint src tests scripts vite.config.ts eslint.config.ts",
     "test": "vitest run",
-    "docs": "node scripts/generate-readme.ts",
-    "docs:check": "pnpm run docs && git diff --exit-code -- README.md",
+    "docs": "turbowarp-extension-tools readme build",
+    "docs:check": "turbowarp-extension-tools readme check",
     "template:readme": "node scripts/apply-readme-template.ts",
     "repo:check": "node scripts/check-repo.ts",
     "pack:check": "npm pack --dry-run --ignore-scripts",
@@ -80,13 +77,14 @@
     "release:archive": "node scripts/prepare-release.ts",
     "check:module": "node scripts/check-bundle-module.ts",
     "check:dist": "pnpm run build && node scripts/check-dist.ts",
-    "samples:build": "node scripts/build-samples.mjs",
-    "samples:check": "node scripts/build-samples.mjs --check && node --test scripts/verify-samples.mjs",
-    "pages:build": "node scripts/prepare-pages.mjs"
+    "samples:build": "turbowarp-extension-tools samples build",
+    "samples:check": "turbowarp-extension-tools samples check",
+    "pages:build": "turbowarp-extension-tools pages"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@kubohiroya/turbowarp-extension-manifest": "^0.10.2",
+    "@kubohiroya/turbowarp-extension-tools": "^0.1.0",
     "@kubohiroya/vite-plugin-turbowarp-extension": "^1.0.2",
     "@types/node": "^24.19.2",
     "eslint": "^9.39.5",
